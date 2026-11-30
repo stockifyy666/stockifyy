@@ -166,7 +166,7 @@ export default function StaffCard({ staff, id }: { staff: StaffMember | undefine
               { label: "Department",     value: staff.department },
               { label: "Office",         value: staff.office ? `${staff.office}, Pakistan` : "—" },
               { label: "Official Email", value: "info@stockifyy.com" },
-              { label: "Direct Contact", value: staff.phone ?? "—" },
+              // { label: "Direct Contact", value: staff.phone ?? "—" },
             ].map(({ label, value }) => (
               <div key={label} className="flex items-baseline justify-between gap-4">
                 <dt className="font-sans text-[12px] font-bold uppercase tracking-[0.12em] shrink-0"
