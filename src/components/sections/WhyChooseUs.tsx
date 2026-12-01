@@ -63,7 +63,7 @@ export default function WhyChooseUs() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- external YouTube thumbnail, not a local/optimizable asset */}
                 <img
-                  src={`https://i.ytimg.com/vi/${YOUTUBE_ID}/hqdefault.jpg`}
+                  src={`https://i.ytimg.com/vi/${YOUTUBE_ID}/maxresdefault.jpg?v=2`}
                   alt=""
                   className="absolute inset-0 w-full h-full object-cover"
                   loading="lazy"

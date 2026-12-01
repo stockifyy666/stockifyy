@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import Counter from "@/components/ui/Counter";
-import websiteImage from "../../../public/images/website-image.png";
+import mufeezSohailImage from "../../../public/images/mufeez-sohail.webp";
 
 export default function HeroContent() {
   const [contentVisible, setContentVisible] = useState(false);
@@ -121,7 +121,7 @@ export default function HeroContent() {
         {/* ════════ RIGHT — combined team image ════════ */}
         <div className="scroll-anim-img relative w-full self-stretch overflow-hidden flex items-start justify-center lg:w-[56%] lg:pt-16">
           <Image
-            src={websiteImage}
+            src={mufeezSohailImage}
             alt="Stockifyy Advisory Team — Sohail Farooq & Mufeez Azeez"
             width={900}
             height={800}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ContactCards from "@/components/ui/ContactCards";
 
 const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbwPIPRr7QURA-iN928wZfVhVIjXuNZhJZ9G4sOny7o9k5HQ7tPFiwxOT8GSzNq5BWXhDg/exec";
@@ -63,6 +64,7 @@ export default function ContactSection() {
             Tell us what you are looking for, and our team will connect you with the right
             service and guide you on the next steps.
           </p>
+          <ContactCards />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
