@@ -161,7 +161,7 @@ export default function ContactSection() {
             disabled={status === "sending"}
             className="rounded-full bg-gradient-to-r from-gold to-goldDeep text-white font-display text-sm font-medium px-7 py-3.5 shadow-lg hover:opacity-90 transition-opacity disabled:opacity-60"
           >
-            {status === "sending" ? "Sending…" : "SUBMIT YOUR ENQUIRY"}
+            {status === "sending" ? "Sending…" : "Submit Your Enquiry"}
           </button>
         </form>
       </div>
