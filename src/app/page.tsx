@@ -24,6 +24,8 @@ const Testimonials = dynamic(() => import("@/components/sections/Testimonials"))
 const CTASection = dynamic(() => import("@/components/sections/CTASection"));
 const FAQSection = dynamic(() => import("@/components/sections/FAQSection"));
 const ContactSection = dynamic(() => import("@/components/sections/ContactSection"));
+const HowItWorks = dynamic(() => import("@/components/sections/HowItWorks"));
+const PortalTeaser = dynamic(() => import("@/components/sections/PortalTeaser"));
 
 export default function Home() {
   return (
@@ -40,6 +42,8 @@ export default function Home() {
       <div className="relative z-10 bg-[#FFFDF7]">
         <AboutUs />
         <ServicesSpiral />
+        <HowItWorks />
+        <PortalTeaser />
         <WhyChooseUs />
         <Testimonials />
         <CTASection />

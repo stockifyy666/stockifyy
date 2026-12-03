@@ -287,3 +287,5 @@ img {
 @media (prefers-reduced-motion: reduce) {
   .portal-btn, .portal-btn::after, .new-tag { animation: none; }
 }
+
+@keyframes portalFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
