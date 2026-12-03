@@ -121,14 +121,17 @@ export default function Header() {
         </nav>
 
         {/* Desktop: portal button on right */}
+        <div className="portal-wrap relative hidden lg:block justify-self-end">
         <a
           href={site.dataPortalHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden lg:inline-block justify-self-end rounded-full bg-gradient-to-r from-gold to-goldDeep text-white font-display text-sm font-medium px-6 py-2.5 shadow-lg hover:opacity-90 transition-opacity whitespace-nowrap"
+          className="portal-btn relative inline-block overflow-hidden rounded-full bg-gradient-to-r from-gold to-goldDeep text-white font-display text-sm font-medium px-6 py-2.5 shadow-lg hover:opacity-90 transition-opacity whitespace-nowrap"
         >
           Stockifyy&apos;s Portal
         </a>
+        <span className="new-tag">NEW</span>
+        </div>
 
         {/* Mobile: hamburger on right */}
         <div className="lg:hidden flex items-center gap-2">
@@ -222,14 +225,17 @@ export default function Header() {
             </Link>
           ))}
 
-          <a
-            href={site.dataPortalHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 text-center rounded-full bg-gradient-to-r from-gold to-goldDeep text-white font-display text-sm font-medium px-6 py-3 shadow-lg"
-          >
-            Stockifyy&apos;s Portal
-          </a>
+          <div className="portal-wrap relative mt-6 flex">
+            <a
+              href={site.dataPortalHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="portal-btn relative flex-1 overflow-hidden text-center rounded-full bg-gradient-to-r from-gold to-goldDeep text-white font-display text-sm font-medium px-6 py-3 shadow-lg"
+            >
+              Stockifyy&apos;s Portal
+            </a>
+            <span className="new-tag">NEW</span>
+          </div>
         </nav>
       </div>
     </header>
