@@ -101,7 +101,7 @@ export default function HeroContent() {
             style={{ borderColor: "rgba(254,165,0,0.2)" }}
           >
             {[
-              { value: "10k+", label: "Active Clients",    sub: "& growing"      },
+              { value: "13k+", label: "Active Clients",    sub: "& growing"      },
               { value: "18+",  label: "Years Experience",  sub: "in PSX markets" },
               { value: "100%", label: "Shariah Compliant", sub: "every service"  },
             ].map((s) => (
