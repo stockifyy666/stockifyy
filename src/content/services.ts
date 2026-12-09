@@ -157,7 +157,7 @@ export const services: Service[] = [
   {
     slug: "assets-under-advisement-model",
     navLabel: "Assets Under Advisement Model",
-    title: "Assets Under Advisory (AUA)",
+    title: "Assets Under Advisement (AUA)",
     tagline: "Ongoing Investment Advice, Built Around Your Objectives.",
     icon: ShieldCheck,
     summary:
