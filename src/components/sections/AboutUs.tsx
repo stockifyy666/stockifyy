@@ -9,19 +9,25 @@ const slides = [teamoffice2, teamoffice];
 
 export default function AboutUs() {
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
+    if (paused) return;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, []);
+  }, [paused]);
 
   return (
     <div className="bg-[#FFFDF7]">
       <section id="our-story" className="max-w-content mx-auto px-6 md:px-10 py-24 md:py-24">
         <div className="grid md:grid-cols-2 gap-14 items-center">
-          <div className="relative aspect-[4/3] w-full order-2 md:order-1 overflow-hidden rounded-3xl">
+          <div
+            className="relative aspect-[4/3] w-full order-2 md:order-1 overflow-hidden rounded-3xl transition-transform duration-500 ease-out hover:scale-[1.03] hover:shadow-[0_20px_60px_rgba(124,82,0,0.20)]"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
             {slides.map((src, i) => (
               <Image
                 key={i}
