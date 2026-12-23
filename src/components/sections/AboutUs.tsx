@@ -20,7 +20,7 @@ export default function AboutUs() {
   }, [paused]);
 
   return (
-    <div className="bg-[#FFFDF7]">
+    <div>
       <section id="our-story" className="max-w-content mx-auto px-6 md:px-10 py-24 md:py-24">
         <div className="grid md:grid-cols-2 gap-14 items-center">
           <div

@@ -21,10 +21,10 @@ export default function HowItWorks() {
         <span aria-hidden="true" className="absolute left-[16%] right-[16%] top-10 hidden h-0.5 bg-gradient-to-r from-[#f5d48a] via-[#FEA500] to-[#f5d48a] md:block" />
         {steps.map(({ Icon, title, sub }, i) => (
           <li key={title} className="group relative flex flex-col items-center text-center">
-            <span className="relative flex h-20 w-20 items-center justify-center rounded-full border-4 border-[#FFFDF7] text-white shadow-[0_12px_30px_rgba(254,165,0,0.4)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-6"
+            <span className="relative flex h-20 w-20 items-center justify-center rounded-full border-4 border-[#FFFBF2] text-white shadow-[0_12px_30px_rgba(254,165,0,0.4)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-6"
               style={{ background: "linear-gradient(135deg, #FEA500 0%, #7C5200 100%)" }}>
               <Icon size={30} />
-              <span className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-ink text-xs font-bold text-[#FEA500] ring-4 ring-[#FFFDF7]">
+              <span className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-ink text-xs font-bold text-[#FEA500] ring-4 ring-[#FFFBF2]">
                 {i + 1}
               </span>
             </span>

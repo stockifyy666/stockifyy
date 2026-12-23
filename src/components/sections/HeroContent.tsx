@@ -32,7 +32,7 @@ export default function HeroContent() {
   }, []);
 
   return (
-    <div className="bg-[#FFFDF7]">
+    <div>
     <div
       ref={contentRef}
       className={`relative z-10 mx-auto max-w-content px-6 md:px-10${contentVisible ? " content-visible" : ""}`}

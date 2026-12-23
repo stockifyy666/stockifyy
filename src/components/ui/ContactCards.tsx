@@ -1,25 +1,25 @@
 import { Mail, UserPlus, Headset } from "lucide-react";
 
 const contacts = [
-  { label: "Email Us", value: "info@stockifyy.com", href: "mailto:info@stockifyy.com", Icon: Mail },
-  { label: "Account Opening", value: "0301 0301246", href: "tel:+923010301246", Icon: UserPlus },
-  { label: "Advisory Services", value: "0370 2918187", href: "tel:+923702918187", Icon: Headset },
+  { label: "Email Us", value: "info@stockifyy.com", Icon: Mail },
+  { label: "Account Opening", value: "0301 0301246", Icon: UserPlus },
+  { label: "Advisory Services", value: "0370 2918187", Icon: Headset },
 ];
 
 export default function ContactCards() {
   return (
-    <div className="flex flex-col gap-3 mt-6 w-full max-w-md">
+    <div className="flex flex-col gap-3 mt-6 md:mt-auto md:pt-3 w-full max-w-md">
       {contacts.map(({ label, value, Icon }) => (
         <div
           key={label}
-          className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-[#e8d9a8] bg-gradient-to-br from-[#fffaf0] to-[#fdf1d6] px-4 sm:px-5 py-3 shadow-[0_4px_14px_rgba(201,140,20,0.10)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#e0a526] hover:shadow-[0_10px_28px_rgba(224,150,20,0.25)]"
+          className="flex items-center gap-4 rounded-full border border-gold/50 bg-transparent p-2.5 pr-6 transition-colors duration-300 hover:border-gold"
         >
-          <span className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#f5b82e] to-[#d98a0b] text-white shadow-md transition-transform duration-300 group-hover:scale-110">
-            <Icon size={22} strokeWidth={2.2} />
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold to-goldDeep text-white">
+            <Icon size={19} strokeWidth={2} />
           </span>
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="text-xs tracking-wide text-ink/60">{label}</span>
-            <span className="font-display text-base sm:text-lg font-semibold text-ink break-all">{value}</span>
+          <span className="flex min-w-0 flex-col">
+            <span className="text-xs text-slate">{label}</span>
+            <span className="font-display text-base font-semibold leading-snug text-ink break-all">{value}</span>
           </span>
         </div>
       ))}

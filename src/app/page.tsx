@@ -27,29 +27,30 @@ const ContactSection = dynamic(() => import("@/components/sections/ContactSectio
 const HowItWorks = dynamic(() => import("@/components/sections/HowItWorks"));
 const PortalTeaser = dynamic(() => import("@/components/sections/PortalTeaser"));
 
+const sections = [
+  HeroContent,
+  AboutUs,
+  ServicesSpiral,
+  HowItWorks,
+  PortalTeaser,
+  WhyChooseUs,
+  Testimonials,
+  CTASection,
+  FAQSection,
+  ContactSection,
+];
+
 export default function Home() {
   return (
     <>
       {/* <AdvertisementBanner /> */}
       {/* <AdvertisementBannerDesigned /> */}
 
-      {/* Grow Your Wealth — sticky top-20 so badge clears navbar (h=82px) */}
-      <div className="sticky top-20 z-0">
-        <HeroContent />
-      </div>
-
-      {/* All sections scroll over HeroContent */}
-      <div className="relative z-10 bg-[#FFFDF7]">
-        <AboutUs />
-        <ServicesSpiral />
-        <HowItWorks />
-        <PortalTeaser />
-        <WhyChooseUs />
-        <Testimonials />
-        <CTASection />
-        <FAQSection />
-        <ContactSection />
-      </div>
+      {sections.map((Section, i) => (
+        <div key={i} className={i % 2 === 0 ? "bg-white" : "bg-[#FFFBF2]"}>
+          <Section />
+        </div>
+      ))}
     </>
   );
 }

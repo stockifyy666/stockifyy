@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function CTASection() {
   return (
-    <section className="bg-white">
+    <section>
       <div className="max-w-content mx-auto px-8 py-16 md:px-16 md:py-24 text-center">
         <p className="case-index text-ink font-display text-lg mb-4">
           INVEST WITH CLARITY

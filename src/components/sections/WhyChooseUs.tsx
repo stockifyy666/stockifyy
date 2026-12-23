@@ -33,7 +33,7 @@ export default function WhyChooseUs() {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className="bg-[#FFF7E9]/95">
+    <div>
       <section className="max-w-content mx-auto px-6 md:px-10 py-24 md:py-24">
         <div className="">
           <p className="case-index font-display text-ink text-lg mb-4">Why Choose Us</p>

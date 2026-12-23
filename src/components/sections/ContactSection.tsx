@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
+import { ChevronDown, Check } from "lucide-react";
 import ContactCards from "@/components/ui/ContactCards";
 
 const SHEET_URL =
@@ -27,6 +28,18 @@ export default function ContactSection() {
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -52,9 +65,9 @@ export default function ContactSection() {
     "w-full min-h-[48px] rounded-full bg-transparent border border-ink/25 px-5 py-3 font-sans text-sm text-ink placeholder:text-ink/40 focus:border-gold outline-none transition-colors";
 
   return (
-    <section id="lets-talk" className="bg-cream text-ink py-24 md:py-24">
+    <section id="lets-talk" className="text-ink py-24 md:py-24">
       <div className="max-w-content mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-16">
-        <div>
+        <div className="flex flex-col">
           <p className="case-index text-ink font-display text-lg mb-4">Get in Touch</p>
           <h2 className="font-display text-3xl md:text-5xl leading-tight mb-6 text-ink">
             Let&apos;s Start a{" "}
@@ -108,30 +121,64 @@ export default function ContactSection() {
             className={inputClass}
           />
 
-          {/* Service Dropdown */}
-          <div className="relative">
-            <select
+          {/* Custom Service Dropdown */}
+          <div className="relative" ref={dropdownRef}>
+            {/* Keeps native "required" validation for the custom dropdown */}
+            <input
               name="service"
               value={form.service}
               onChange={handleChange}
               required
-              aria-label="Select a Service"
-              className="w-full min-h-[48px] appearance-none rounded-full bg-transparent border border-ink/25 px-5 py-3 font-sans text-sm text-ink focus:border-gold outline-none transition-colors cursor-pointer"
+              tabIndex={-1}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0"
+            />
+            <button
+              type="button"
+              onClick={() => setDropdownOpen((o) => !o)}
+              className="w-full min-h-[48px] flex items-center justify-between rounded-full border px-5 py-3 font-sans text-sm transition-colors cursor-pointer"
+              style={{
+                background: "transparent",
+                borderColor: dropdownOpen ? "rgba(254,165,0,0.8)" : "rgba(17,17,17,0.25)",
+                color: form.service ? "#111111" : "rgba(17,17,17,0.4)",
+              }}
             >
-              <option value="" disabled>Select a Service</option>
-              {SERVICE_LIST.map((s) => (
-                <option key={s} value={s}>{s}</option>
-              ))}
-            </select>
-            <div className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-ink/50">
-              <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                <path
-                  fillRule="evenodd"
-                  d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </div>
+              <span>{form.service || "Select a Service"}</span>
+              <ChevronDown
+                size={16}
+                className="shrink-0 transition-transform duration-200"
+                style={{ transform: dropdownOpen ? "rotate(180deg)" : "rotate(0deg)", color: "rgba(17,17,17,0.5)" }}
+              />
+            </button>
+
+            {dropdownOpen && (
+              <div
+                className="absolute left-0 right-0 mt-2 z-50 rounded-2xl overflow-y-auto py-1 max-h-56"
+                style={{
+                  background: "#fffdf7",
+                  border: "1.5px solid rgba(254,165,0,0.3)",
+                  boxShadow: "0 16px 48px rgba(0,0,0,0.12)",
+                }}
+              >
+                {SERVICE_LIST.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => { setForm((p) => ({ ...p, service: s })); setDropdownOpen(false); }}
+                    className="w-full flex items-center justify-between px-5 py-3 text-left font-sans text-sm transition-colors"
+                    style={{
+                      color: form.service === s ? "#c17a00" : "#111111",
+                      background: form.service === s ? "rgba(254,165,0,0.08)" : "transparent",
+                    }}
+                    onMouseEnter={(e) => { if (form.service !== s) (e.currentTarget as HTMLElement).style.background = "rgba(254,165,0,0.05)"; }}
+                    onMouseLeave={(e) => { if (form.service !== s) (e.currentTarget as HTMLElement).style.background = "transparent"; }}
+                  >
+                    {s}
+                    {form.service === s && <Check size={14} style={{ color: "#c17a00" }} />}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <textarea
