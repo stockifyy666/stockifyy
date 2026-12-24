@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Roboto, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -12,18 +12,24 @@ import { site } from "@/content/site";
 // CHATBOT_DISABLED — uncomment when ready to go live
 // const AIChatbot = dynamic(() => import("@/components/ui/AIChatbot"), { ssr: false });
 
-const roboto = Roboto({
-  subsets: ["latin"],
+const roboto = localFont({
+  src: [
+    { path: "../fonts/roboto-400.woff2", weight: "400" },
+    { path: "../fonts/roboto-500.woff2", weight: "500" },
+    { path: "../fonts/roboto-700.woff2", weight: "700" },
+  ],
   variable: "--font-roboto",
-  weight: ["400", "500", "700"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
-const poppins = Poppins({
-  subsets: ["latin"],
+const poppins = localFont({
+  src: [
+    { path: "../fonts/poppins-400.woff2", weight: "400" },
+    { path: "../fonts/poppins-500.woff2", weight: "500" },
+    { path: "../fonts/poppins-600.woff2", weight: "600" },
+    { path: "../fonts/poppins-700.woff2", weight: "700" },
+  ],
   variable: "--font-poppins",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -106,8 +112,6 @@ export default function RootLayout({
             }),
           }}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
         <link rel="dns-prefetch" href="https://wa.me" />
       </head>

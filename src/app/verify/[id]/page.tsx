@@ -3,9 +3,14 @@ import { getCertificateById } from "@/content/certificates";
 import Link from "next/link";
 import Image from "next/image";
 // eslint-disable-next-line @next/next/no-page-custom-font
-import { Cormorant_Garamond } from "next/font/google";
+import localFont from "next/font/local";
 
-const cormorant = Cormorant_Garamond({ weight: ["600", "700"], subsets: ["latin"] });
+const cormorant = localFont({
+  src: [
+    { path: "../../../fonts/cormorant-600.woff2", weight: "600" },
+    { path: "../../../fonts/cormorant-700.woff2", weight: "700" },
+  ],
+});
 
 type Props = { params: { id: string } };
 
